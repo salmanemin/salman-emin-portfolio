@@ -1,4 +1,4 @@
-# Salman Emin Portfolio
+# Salman Emin
 
 A responsive, bilingual portfolio built with plain HTML, CSS, JavaScript, and a small native WebGL hero object.
 
