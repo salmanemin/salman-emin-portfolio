@@ -3,7 +3,8 @@
 A responsive, bilingual portfolio built with plain HTML, CSS, JavaScript, and a small native WebGL hero object.
 
 ## Features
-- Charcoal structure, metallic silver details, and restrained acid-lime accents
+- Adaptive iOS-inspired Liquid Glass interface with light and dark themes
+- Floating glass navigation, translucent surfaces, soft depth, and restrained blue accents
 - English and Arabic language toggle (saved in localStorage)
 - RTL layout support for Arabic
 - Separate Home, Work, Expertise, About, and Contact pages

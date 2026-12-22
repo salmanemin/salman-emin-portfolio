@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111315">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Contact Salman Emin for product, web, and digital work.">
   <title>Contact | Salman Emin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,7 @@
     </nav>
     <div class="nav-actions">
       <span class="status-pill"><i></i><span data-i18n="status">Independent developer</span></span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">◐</button>
       <button class="lang-toggle" id="langToggle" aria-label="Switch to Arabic" type="button">عربي ↗</button>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -33,22 +34,86 @@
   </header>
 
   <main class="page-shell single-page contact-page">
-    <section class="page-header narrow" data-index="INDEX / 05">
-      <p class="eyebrow" data-i18n="contactEyebrow">NEXT UP</p>
-      <h1 data-i18n-html="contactTitle">Have a<br><span>problem?</span></h1>
+    <section class="contact-hero">
+      <div class="contact-profile">
+        <p class="eyebrow" data-i18n="contactEyebrow">CONTACT</p>
+        <img class="profile-avatar" src="assets/Avtar.png" alt="Salman Emin" width="1254" height="1254">
+      </div>
+      <div>
+        <h1 data-i18n-html="contactTitle">Let’s create<br><span>something clear.</span></h1>
+        <p data-i18n="contactText">I’m interested in thoughtful projects, useful products, and people who care about doing the work properly.</p>
+      </div>
     </section>
 
-    <section class="contact-panel">
-      <div class="contact-card">
-        <p data-i18n="contactText">I’m interested in thoughtful projects, useful products, and people who care about doing the work properly.</p>
-        <a class="email-link" href="mailto:yasw8044@gmail.com">yasw8044@gmail.com <span>↗</span></a>
+    <section class="contact-layout" aria-label="Contact options">
+      <div class="contact-column">
+        <div class="contact-section-heading">
+          <span>01</span>
+          <h2>Profiles &amp; channels</h2>
+        </div>
+
+        <div class="profile-grid">
+          <a class="profile-card" href="https://github.com/salmanemin" target="_blank" rel="noopener noreferrer" aria-label="Open Salman Emin on GitHub">
+            <span class="profile-icon profile-icon-github" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.48.09.66-.2.66-.46v-1.82c-2.68.58-3.25-1.14-3.25-1.14-.44-1.12-1.07-1.42-1.07-1.42-.88-.6.07-.59.07-.59.97.07 1.48 1 1.48 1 .86 1.48 2.27 1.05 2.82.8.09-.62.34-1.05.61-1.29-2.14-.24-4.39-1.07-4.39-4.77 0-1.05.38-1.92 1-2.59-.1-.24-.43-1.23.1-2.56 0 0 .82-.26 2.69 1a9.3 9.3 0 0 1 4.89 0c1.86-1.26 2.68-1 2.68-1 .54 1.33.2 2.32.1 2.56.62.67 1 1.54 1 2.59 0 3.71-2.25 4.52-4.4 4.76.35.3.65.89.65 1.79v2.65c0 .26.17.56.67.46A9.5 9.5 0 0 0 12 2.5Z"></path></svg>
+            </span>
+            <span class="profile-copy"><small>GitHub</small><strong>@salmanemin</strong></span>
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="profile-card" href="https://instagram.com/salman__emin" target="_blank" rel="noopener noreferrer" aria-label="Open Salman Emin on Instagram">
+            <span class="profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" class="icon-fill"></circle></svg>
+            </span>
+            <span class="profile-copy"><small>Instagram</small><strong>@salman__emin</strong></span>
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="profile-card" href="mailto:salman.emin002@gmail.com" aria-label="Email Salman Emin">
+            <span class="profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m5 7 7 5 7-5"></path></svg>
+            </span>
+            <span class="profile-copy"><small>Email</small><strong>salman.emin002@gmail.com</strong></span>
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="profile-card" href="https://salman-tree.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Salman Tree personal link hub">
+            <span class="profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8M12 8v8"></path></svg>
+            </span>
+            <span class="profile-copy"><small>Salman Tree</small><strong>Personal link hub</strong></span>
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
-      <div class="contact-badges">
-        <span data-i18n="badgeProduct">PRODUCT</span>
-        <span data-i18n="badgeWeb">WEB</span>
-        <span data-i18n="badgeTools">TOOLS</span>
+
+      <div class="contact-compose">
+        <div class="contact-section-heading">
+          <span>02</span>
+          <h2>Send a message</h2>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Your name" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="5" placeholder="Tell me about the project" required></textarea>
+          </label>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <button class="contact-submit" type="submit">
+            <span>Send message</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </form>
       </div>
     </section>
+
   </main>
 
   <footer class="footer">

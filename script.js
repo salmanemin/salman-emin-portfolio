@@ -72,7 +72,7 @@ const translations = {
     softwareSkill1: "Problem solving", softwareSkill2: "Tooling", softwareSkill3: "Product iteration",
     aboutTextPanel: "Design the structure first. Then refine the material. Then build for real use.",
     operatingPrinciple: "OPERATING PRINCIPLE", badgeProduct: "PRODUCT", badgeWeb: "WEB", badgeTools: "TOOLS",
-    contactEyebrow: "NEXT UP", contactTitle: "Have a<br><span>problem?</span>",
+    contactEyebrow: "CONTACT", contactTitle: "Let’s create<br><span>something clear.</span>",
     contactText: "I’m interested in thoughtful projects, useful products, and people who care about doing the work properly.",
     footerText: "Designed with intent. Built with curiosity."
   },
@@ -149,7 +149,7 @@ const translations = {
     softwareSkill1: "حل المشكلات", softwareSkill2: "بناء الأدوات", softwareSkill3: "تطوير المنتجات",
     aboutTextPanel: "ابدأ ببناء الهيكل. ثم حسّن المادة. ثم ابنِ للاستخدام الفعلي.",
     operatingPrinciple: "مبدأ العمل", badgeProduct: "منتجات", badgeWeb: "ويب", badgeTools: "أدوات",
-    contactEyebrow: "الخطوة التالية", contactTitle: "هل لديك<br><span>مشكلة؟</span>",
+    contactEyebrow: "تواصل", contactTitle: "لنصنع شيئًا<br><span>واضحًا.</span>",
     contactText: "أهتم بالمشاريع المدروسة والمنتجات المفيدة والأشخاص الذين يحرصون على تنفيذ العمل بالشكل الصحيح.",
     footerText: "تصميم بهدف واضح، وبناء بفضول."
   }
@@ -158,6 +158,7 @@ const translations = {
 const $ = (selector, root = document) => root.querySelector(selector);
 const languageButton = $("#langToggle");
 const navigation = $("#siteNav");
+const themeButton = $("#themeToggle");
 const page = document.body.dataset.page || "home";
 const pageTitles = {
   en: { home: "Salman Emin | Portfolio", work: "Work | Salman Emin", expertise: "Expertise | Salman Emin", about: "About | Salman Emin", contact: "Contact | Salman Emin" },
@@ -222,6 +223,27 @@ function applyLanguage(language) {
 
 let currentLanguage = localStorage.getItem("se-language") === "ar" ? "ar" : "en";
 let activeSkillVertex = "frontend";
+
+const savedTheme = localStorage.getItem("se-theme");
+const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+let currentTheme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : (prefersDark ? "dark" : "light");
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("se-theme", theme);
+  const isDark = theme === "dark";
+  if (themeButton) {
+    themeButton.textContent = isDark ? "☀" : "◐";
+    themeButton.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    themeButton.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#000000" : "#ffffff");
+}
+
+themeButton?.addEventListener("click", () => applyTheme(currentTheme === "dark" ? "light" : "dark"));
+applyTheme(currentTheme);
+
 languageButton?.addEventListener("click", () => {
   currentLanguage = currentLanguage === "en" ? "ar" : "en";
   applyLanguage(currentLanguage);
@@ -244,6 +266,18 @@ navigation?.querySelectorAll("a").forEach((link) => link.addEventListener("click
 
 const year = $("#year");
 if (year) year.textContent = String(new Date().getFullYear());
+
+document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    event.preventDefault();
+    document.body.classList.add("page-leaving");
+    window.setTimeout(() => {
+      window.location.href = link.href;
+    }, 180);
+  });
+});
 
 const projectTiltQuery = matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
 if (projectTiltQuery.matches) {
@@ -525,3 +559,56 @@ skillVertexButtons.forEach((button) => {
   button.addEventListener("click", () => selectSkillVertex(button.dataset.skillSelect));
 });
 selectSkillVertex(activeSkillVertex, false);
+
+const contactForm = $("#contactForm");
+if (contactForm) {
+  const formStatus = $("#formStatus");
+  const submitButton = contactForm.querySelector(".contact-submit");
+
+  contactForm.querySelectorAll("input, textarea").forEach((field) => {
+    field.addEventListener("input", () => {
+      field.classList.remove("is-invalid");
+      if (formStatus) {
+        formStatus.textContent = "";
+        formStatus.className = "form-status";
+      }
+    });
+  });
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const fields = [...contactForm.querySelectorAll("[required]")];
+    const invalidFields = fields.filter((field) => !field.checkValidity());
+
+    fields.forEach((field) => field.classList.toggle("is-invalid", !field.checkValidity()));
+    if (invalidFields.length) {
+      if (formStatus) {
+        formStatus.textContent = currentLanguage === "ar"
+          ? "يرجى إكمال جميع الحقول بشكل صحيح."
+          : "Please complete all fields correctly.";
+        formStatus.className = "form-status is-error";
+      }
+      invalidFields[0].focus();
+      return;
+    }
+
+    const data = new FormData(contactForm);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const message = String(data.get("message") || "").trim();
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+
+    if (submitButton) submitButton.classList.add("is-sending");
+    if (formStatus) {
+      formStatus.textContent = currentLanguage === "ar"
+        ? "جارٍ فتح تطبيق البريد..."
+        : "Opening your email app...";
+      formStatus.className = "form-status is-success";
+    }
+    window.setTimeout(() => {
+      window.location.href = `mailto:salman.emin002@gmail.com?subject=${subject}&body=${body}`;
+      if (submitButton) submitButton.classList.remove("is-sending");
+    }, 220);
+  });
+}
